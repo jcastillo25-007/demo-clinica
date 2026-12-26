@@ -111,17 +111,15 @@ nav a:hover{color:var(--rose)}
   position:relative;
   border-radius:18px;
   overflow:hidden;
-  aspect-ratio:16/9;
-  background:#e6eeec;
+  aspect-ratio:2/1;
+  background:#7d2c3c;
   border:1px solid var(--line);
 }
-.ba img{
+.ba svg{
   position:absolute;
   inset:0;
   width:100%;
   height:100%;
-  object-fit:cover;
-  display:block;
 }
 .ba b{
   position:absolute;
@@ -236,11 +234,10 @@ a:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset
 
   <section id="casos">
     <h2>Antes y después</h2>
-    <p class="s">Desliza para comparar la evolución del tratamiento. Los resultados reales varían según cada paciente.</p>
+    <p class="s">Desliza para comparar la evolución del tratamiento. Es una ilustración de ejemplo; los resultados reales varían según cada paciente.</p>
     <div class="ba">
-      <!-- Reemplaza ambas imágenes por fotos reales de antes y después -->
-      <img id="despues" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80" alt="Sonrisa después del tratamiento">
-      <img id="antes" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=80" alt="Sonrisa antes del tratamiento" style="filter:sepia(0.35) brightness(0.92);">
+      <svg id="despues" role="img" aria-label="Sonrisa ilustrada después"></svg>
+      <svg id="antes" role="img" aria-label="Sonrisa ilustrada antes"></svg>
       <b style="left:12px">Antes</b>
       <b style="right:12px">Después</b>
     </div>
@@ -353,8 +350,24 @@ document.querySelectorAll("[data-msg]").forEach(a => {
   a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.msg)}`;
 });
 
+function boca(antes) {
+  let s = '<rect width="400" height="200" fill="#7d2c3c"/><path d="M0 0H400V66Q200 100 0 66Z" fill="#e8909c"/><path d="M0 200H400V150Q200 122 0 150Z" fill="#e8909c"/>';
+  for (let i = 0; i < 8; i++) {
+    const x = 52 + i * 37;
+    const g = antes ? [4, -7, 9, -11, 8, -5, 10, -3][i] : 0;
+    const y = 68 + (antes ? [0, 9, -3, 12, -4, 8, 0, 5][i] : 0) + (i > 1 && i < 6 ? 8 : 0);
+    s += `<rect x="${x}" y="${y}" width="35" height="54" rx="12" fill="${antes ? "#e3cd8f" : "#fdfdf8"}" transform="rotate(${g} ${x + 17} ${y + 27})"/>`;
+  }
+  return s;
+}
+
 const antes = document.getElementById("antes");
 const r = document.getElementById("r");
+for (const [el, v] of [[antes, true], [document.getElementById("despues"), false]]) {
+  el.setAttribute("viewBox", "0 0 400 200");
+  el.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  el.innerHTML = boca(v);
+}
 const mover = () => antes.style.clipPath = `inset(0 ${100 - r.value}% 0 0)`;
 r.addEventListener("input", mover);
 mover();
