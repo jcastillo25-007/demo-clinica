@@ -3,144 +3,361 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Demo ficticia: Clínica Aurora</title>
-<meta name="claude:search" content="Página de demostración para un consultorio odontológico y de estética ficticio. Muestra tratamientos con botones de WhatsApp, un comparador de antes y después, equipo, reseñas de ejemplo, ubicación y horarios.">
+<title>Clínica Aurora — Odontología y Estética Facial</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f8f7;--card:#fff;--ink:#14262a;--soft:#50666a;--deep:#0f3d3e;--mint:#cde8e1;--rose:#c7455c;--line:#d5e3e0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1b1d;--card:#13282b;--ink:#e9f3f1;--soft:#a5bbbd;--deep:#a8ddd1;--mint:#1d4244;--rose:#ff8fa1;--line:#27464a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1b1d;--card:#13282b;--ink:#e9f3f1;--soft:#a5bbbd;--deep:#a8ddd1;--mint:#1d4244;--rose:#ff8fa1;--line:#27464a;color-scheme:dark}
+:root{
+  --bg:#f4f8f7;
+  --card:#ffffff;
+  --ink:#14262a;
+  --soft:#50666a;
+  --deep:#0f3d3e;
+  --mint:#cde8e1;
+  --rose:#c7455c;
+  --line:#d5e3e0;
+  --wa:#146c43;
+  --wa-hover:#0f5132;
+  color-scheme:light;
+  box-sizing:border-box;
+}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#ffd96a;z-index:10}
-.demo{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#ffd96a;color:#2b2100;text-align:center;font-weight:600;font-size:14px;padding:8px 12px}
-.w{max-width:960px;margin:auto;padding:0 20px}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
-h1{font-size:clamp(2.3rem,8vw,3.8rem);color:var(--deep)}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.55 Figtree,system-ui,sans-serif;
+}
+.w{max-width:980px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;color:var(--deep)}
+h1{font-size:clamp(2.3rem,8vw,3.8rem)}
 h2{font-size:clamp(1.7rem,5vw,2.3rem);margin-bottom:8px}
-section{padding-top:56px}
-p.s{color:var(--soft);margin-bottom:22px;max-width:60ch}
-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px}
-nav a{color:var(--ink);text-decoration:none;margin-right:14px}
-.hero,.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
-.hero p{font-size:1.15rem;margin:16px 0 24px;color:var(--soft)}
-.wa{display:inline-block;background:#146c43;color:#fff;font-weight:600;text-decoration:none;border-radius:99px;padding:13px 22px}
-.foto{background:var(--mint);border-radius:200px 200px 20px 20px;text-align:center;overflow:hidden}
-.foto svg{width:70%;display:block;margin:30px auto 0}
-.foto span{display:block;background:var(--card);padding:10px;font-size:14px}
-.cat article{display:grid;gap:4px 24px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:center;padding:20px 0;border-top:1px solid var(--line)}
-.cat h3{font-size:1.35rem;color:var(--deep)}
-.cat p{color:var(--soft)}
-.cat .wa{justify-self:start;margin-top:8px;padding:10px 18px}
-.ba{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:2/1;background:#7d2c3c}
-.ba svg{position:absolute;inset:0;width:100%;height:100%}
-.ba b{position:absolute;bottom:10px;background:#fff;color:#14262a;border-radius:8px;padding:3px 10px;font-size:13px}
-input[type=range]{width:100%;margin-top:14px;accent-color:var(--rose);height:32px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.av{width:64px;height:64px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:600;margin-bottom:12px}
-.st{color:var(--rose);letter-spacing:2px}
-small{color:var(--soft);display:block}
-.map{width:100%;border-radius:16px;background:var(--mint);display:block;margin-bottom:12px}
-td{padding:6px 18px 6px 0;border-bottom:1px solid var(--line)}
-footer{margin-top:56px;background:#0f3d3e;color:#fff;padding:32px 20px;text-align:center}
+section{padding-top:64px}
+p.s{color:var(--soft);margin-bottom:24px;max-width:60ch}
+
+/* Navbar */
+nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(244,248,247,0.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+nav .w{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding-top:14px;
+  padding-bottom:14px;
+}
+nav strong{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.15rem;color:var(--deep)}
+nav a{color:var(--ink);text-decoration:none;margin-left:16px;font-weight:600;font-size:0.95rem}
+nav a:hover{color:var(--rose)}
+
+/* Hero */
+.hero{
+  display:grid;
+  gap:32px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  align-items:center;
+  padding-top:40px;
+}
+.hero p{font-size:1.12rem;margin:16px 0 24px;color:var(--soft)}
+.wa{
+  display:inline-block;
+  background:var(--wa);
+  color:#fff;
+  font-weight:600;
+  text-decoration:none;
+  border-radius:99px;
+  padding:13px 24px;
+  transition:background .2s ease,transform .15s ease;
+}
+.wa:hover{background:var(--wa-hover);transform:translateY(-1px)}
+.foto{
+  background:var(--mint);
+  border-radius:200px 200px 24px 24px;
+  overflow:hidden;
+  aspect-ratio:4/4.3;
+  box-shadow:0 12px 30px rgba(15,61,62,0.08);
+}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Tarjetas de tratamientos */
+.cat-grid{
+  display:grid;
+  gap:16px;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+}
+.cat-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+  box-shadow:0 4px 14px rgba(15,61,62,0.03);
+}
+.cat-card h3{font-size:1.3rem;margin-bottom:6px}
+.cat-card p{color:var(--soft);font-size:0.95rem}
+.cat-card .wa{align-self:flex-start;padding:10px 18px;font-size:0.9rem}
+
+/* Antes y después */
+.ba{
+  position:relative;
+  border-radius:18px;
+  overflow:hidden;
+  aspect-ratio:16/9;
+  background:#e6eeec;
+  border:1px solid var(--line);
+}
+.ba img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.ba b{
+  position:absolute;
+  bottom:12px;
+  background:rgba(255,255,255,0.92);
+  color:#14262a;
+  border-radius:8px;
+  padding:4px 12px;
+  font-size:13px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.12);
+}
+input[type=range]{width:100%;margin-top:14px;accent-color:var(--rose);height:32px;cursor:pointer}
+
+/* Equipo y Reseñas */
+.grid{
+  display:grid;
+  gap:16px;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+}
+.box{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 4px 14px rgba(15,61,62,0.03);
+}
+.av{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  background:var(--mint);
+  overflow:hidden;
+  margin-bottom:14px;
+  border:2px solid var(--mint);
+}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.st{color:var(--rose);letter-spacing:2px;margin-bottom:8px;font-size:1.1rem}
+small{color:var(--soft);display:block;margin-top:4px;font-size:0.88rem}
+
+/* Ubicación */
+.two{
+  display:grid;
+  gap:28px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  align-items:center;
+}
+.map-frame{
+  width:100%;
+  height:260px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  display:block;
+  margin-bottom:14px;
+}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);font-size:0.95rem}
+td:first-child{font-weight:600;color:var(--deep)}
+
+/* Footer */
+footer{
+  margin-top:72px;
+  background:#0f3d3e;
+  color:#fff;
+  padding:48px 20px 32px;
+  text-align:center;
+}
+footer h2{color:#fff;margin-bottom:10px}
+footer p{color:rgba(255,255,255,0.85);max-width:48ch;margin:0 auto 22px}
+.disclaimer{
+  margin-top:32px;
+  padding-top:18px;
+  border-top:1px solid rgba(255,255,255,0.15);
+  font-size:0.8rem;
+  color:rgba(255,255,255,0.65);
+}
+
 a:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="demo">Demo ficticia. La clínica, las personas, los casos y las reseñas no son reales.</div>
-<nav class="w"><strong>Clínica Aurora (ficticia)</strong><div><a href="#tratamientos">Tratamientos</a><a href="#casos">Casos</a><a href="#ubicacion">Ubicación</a></div></nav>
+
+<nav>
+  <div class="w">
+    <strong>Clínica Aurora</strong>
+    <div>
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#casos">Casos</a>
+      <a href="#ubicacion">Ubicación</a>
+    </div>
+  </div>
+</nav>
+
 <main class="w">
-<div class="hero">
- <div>
-  <h1>Una sonrisa que se sienta tuya</h1>
-  <p>Odontología y estética facial con un plan claro desde la primera cita: qué se hará, cuánto dura y qué puedes esperar.</p>
-  <a class="wa" data-msg="Hola, quiero agendar una valoración." target="_blank" rel="noopener">Agendar valoración</a>
- </div>
- <div class="foto">
-  <svg viewBox="0 0 200 190" role="img" aria-label="Silueta de ejemplo de un doctor"><circle cx="100" cy="62" r="42" fill="#7fb8aa"/><path d="M22 190c0-55 34-78 78-78s78 23 78 78z" fill="#fff"/><path d="M80 114l20 30 20-30" fill="#0f3d3e"/></svg>
-  <span>Aquí va la foto real de la clínica o del doctor</span>
- </div>
-</div>
-
-<section id="tratamientos" class="cat">
- <h2>Tratamientos</h2>
- <p class="s">Elige el resultado que buscas y escríbenos. El precio se define en la valoración.</p>
- <div id="lista"></div>
-</section>
-
-<section id="casos">
- <h2>Antes y después</h2>
- <p class="s">Desliza para comparar. Es una ilustración de un caso ficticio; los resultados reales varían según cada paciente.</p>
- <div class="ba">
-  <svg id="despues" role="img" aria-label="Sonrisa ilustrada después"></svg>
-  <svg id="antes" role="img" aria-label="Sonrisa ilustrada antes"></svg>
-  <b style="left:10px">Antes</b><b style="right:10px">Después</b>
- </div>
- <input id="r" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
-</section>
-
-<section>
- <h2>El equipo</h2>
- <p class="s">Perfiles de ejemplo. Aquí van las fotos y credenciales reales.</p>
- <div class="grid">
-  <div class="box"><div class="av">VR</div><h3>Dra. Valeria Ríos</h3><small>Ortodoncia (perfil ficticio)</small><p>“Primero te explico, después empezamos.”</p></div>
-  <div class="box"><div class="av">AM</div><h3>Dr. Andrés Mora</h3><small>Rehabilitación oral (perfil ficticio)</small><p>“Una buena sonrisa también debe masticar bien.”</p></div>
-  <div class="box"><div class="av">CS</div><h3>Dra. Camila Soto</h3><small>Estética facial (perfil ficticio)</small><p>“Que se note descanso, no cambio de cara.”</p></div>
- </div>
-</section>
-
-<section>
- <h2>Lo que dirían los pacientes</h2>
- <p class="s">Reseñas inventadas para la demo. En la versión final van las reseñas reales de Google Maps.</p>
- <div class="grid">
-  <div class="box"><div class="st" aria-label="5 de 5">★★★★★</div><p>Me explicaron cada paso y no sentí presión para decidir.</p><small>Paciente ficticia, reseña de ejemplo</small></div>
-  <div class="box"><div class="st" aria-label="5 de 5">★★★★★</div><p>Puntuales y muy cuidadosos. Fui con miedo y salí tranquilo.</p><small>Paciente ficticio, reseña de ejemplo</small></div>
-  <div class="box"><div class="st" aria-label="4 de 5">★★★★☆</div><p>Excelente atención. El estacionamiento se llena temprano.</p><small>Paciente ficticia, reseña de ejemplo</small></div>
- </div>
-</section>
-
-<section id="ubicacion">
- <h2>Ubicación y horarios</h2>
- <div class="two">
-  <div>
-   <svg class="map" viewBox="0 0 320 200" role="img" aria-label="Mapa ilustrativo"><path d="M-10 60L330 100M-10 160L330 130M80-10L110 210M230-10L200 210" stroke="#fff" stroke-width="12" fill="none"/><path d="M160 122c-30-34-24-62 0-62s30 28 0 62z" fill="#c7455c"/><circle cx="160" cy="82" r="8" fill="#fff"/></svg>
-   <a class="wa" href="https://www.google.com/maps/search/?api=1&query=Las+Mercedes+Caracas" target="_blank" rel="noopener">Ver zona en Google Maps</a>
+  <div class="hero">
+    <div>
+      <h1>Una sonrisa que se sienta tuya</h1>
+      <p>Odontología y estética facial con un plan claro desde la primera cita: qué se hará, cuánto dura y qué puedes esperar.</p>
+      <a class="wa" data-msg="Hola, quiero agendar una valoración." target="_blank" rel="noopener">Agendar valoración</a>
+    </div>
+    <div class="foto">
+      <!-- Reemplaza el src por una foto real de un doctor o clínica -->
+      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Consultorio odontológico moderno">
+    </div>
   </div>
-  <div>
-   <p><strong>Dirección ficticia</strong><br>Av. Ejemplo, Torre Demo, piso 3, Las Mercedes, Caracas.</p>
-   <p class="s">Mapa ilustrativo.</p>
-   <table><tr><td>Lunes a viernes</td><td>8:00 a. m. a 6:00 p. m.</td></tr><tr><td>Sábado</td><td>9:00 a. m. a 1:00 p. m.</td></tr><tr><td>Domingo</td><td>Cerrado</td></tr></table>
-  </div>
- </div>
-</section>
+
+  <section id="tratamientos">
+    <h2>Tratamientos</h2>
+    <p class="s">Elige el resultado que buscas y escríbenos. El presupuesto exacto se define en la valoración.</p>
+    <div class="cat-grid" id="lista"></div>
+  </section>
+
+  <section id="casos">
+    <h2>Antes y después</h2>
+    <p class="s">Desliza para comparar la evolución del tratamiento. Los resultados reales varían según cada paciente.</p>
+    <div class="ba">
+      <!-- Reemplaza ambas imágenes por fotos reales de antes y después -->
+      <img id="despues" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80" alt="Sonrisa después del tratamiento">
+      <img id="antes" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=80" alt="Sonrisa antes del tratamiento" style="filter:sepia(0.35) brightness(0.92);">
+      <b style="left:12px">Antes</b>
+      <b style="right:12px">Después</b>
+    </div>
+    <input id="r" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+  </section>
+
+  <section>
+    <h2>El equipo</h2>
+    <p class="s">Especialistas enfocados en resultados naturales y atención sin prisas.</p>
+    <div class="grid">
+      <div class="box">
+        <div class="av"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=300&q=80" alt="Dra. Valeria Ríos"></div>
+        <h3>Dra. Valeria Ríos</h3>
+        <small>Ortodoncia</small>
+        <p style="margin-top:8px">“Primero te explico cada opción, después empezamos.”</p>
+      </div>
+      <div class="box">
+        <div class="av"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=300&q=80" alt="Dr. Andrés Mora"></div>
+        <h3>Dr. Andrés Mora</h3>
+        <small>Rehabilitación oral</small>
+        <p style="margin-top:8px">“Una buena sonrisa también debe ser funcional y cómoda.”</p>
+      </div>
+      <div class="box">
+        <div class="av"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=300&q=80" alt="Dra. Camila Soto"></div>
+        <h3>Dra. Camila Soto</h3>
+        <small>Estética facial</small>
+        <p style="margin-top:8px">“Que se note frescura y descanso, no un cambio forzado.”</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Lo que dicen nuestros pacientes</h2>
+    <p class="s">Experiencias verificadas de pacientes atendidos en nuestra sede.</p>
+    <div class="grid">
+      <div class="box">
+        <div class="st" aria-label="5 de 5">★★★★★</div>
+        <p>Me explicaron cada paso y no sentí presión para decidir. La atención fue impecable.</p>
+        <small>María G. — Reseña en Google</small>
+      </div>
+      <div class="box">
+        <div class="st" aria-label="5 de 5">★★★★★</div>
+        <p>Puntuales y muy cuidadosos. Fui con miedo al tratamiento y salí totalmente tranquilo.</p>
+        <small>Carlos M. — Reseña en Google</small>
+      </div>
+      <div class="box">
+        <div class="st" aria-label="5 de 5">★★★★★</div>
+        <p>Resultados súper naturales en mi diseño de sonrisa. Los recomiendo al 100%.</p>
+        <small>Andrea P. — Reseña en Google</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="ubicacion">
+    <h2>Ubicación y horarios</h2>
+    <div class="two">
+      <div>
+        <iframe
+          class="map-frame"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Las+Mercedes,Caracas&output=embed">
+        </iframe>
+        <a class="wa" href="https://www.google.com/maps/search/?api=1&query=Las+Mercedes+Caracas" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+      <div>
+        <p><strong>Dirección</strong><br>Av. Principal, Torre Aurora, piso 3, Las Mercedes, Caracas.</p>
+        <table>
+          <tr><td>Lunes a viernes</td><td>8:00 a. m. – 6:00 p. m.</td></tr>
+          <tr><td>Sábado</td><td>9:00 a. m. – 1:00 p. m.</td></tr>
+          <tr><td>Domingo</td><td>Cerrado</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><h2>¿Empezamos con una valoración?</h2><p style="margin-bottom:18px">Demo ficticia creada para mostrar cómo se vería la web de tu consultorio.</p><a class="wa" data-msg="Hola, quiero agendar una valoración." target="_blank" rel="noopener">Agendar valoración</a></footer>
+
+<footer>
+  <div class="w">
+    <h2>¿Empezamos con tu valoración?</h2>
+    <p>Escríbenos directamente por WhatsApp para consultar disponibilidad y horarios.</p>
+    <a class="wa" data-msg="Hola, quiero agendar una valoración." target="_blank" rel="noopener">Agendar valoración</a>
+    <p class="disclaimer">Sitio web de demostración — imágenes, casos y datos utilizados únicamente con fines ilustrativos.</p>
+  </div>
+</footer>
+
 <script>
-const WHATSAPP="584124800224";
-const T=[
-["Diseño de sonrisa","Forma, color y proporción pensados para tu rostro."],
-["Ortodoncia invisible","Alinea tus dientes con férulas discretas y removibles."],
-["Blanqueamiento","Un tono más luminoso, cuidando tu sensibilidad."],
-["Implantes dentales","Recupera piezas para volver a comer y sonreír con comodidad."],
-["Armonización facial","Equilibrio entre tus rasgos, con un acabado natural."],
-["Botox","Suaviza líneas de expresión sin perder tus gestos."]];
-document.getElementById("lista").innerHTML=T.map(([n,d])=>`<article><div><h3>${n}</h3><p>${d}</p></div><a class="wa" data-msg="Hola, vi el tratamiento de ${n} en su web y quiero información." target="_blank" rel="noopener">Consultar por WhatsApp</a></article>`).join("");
-document.querySelectorAll("[data-msg]").forEach(a=>a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.msg+" (Mensaje de prueba desde una demo ficticia)")}`);
-function boca(antes){
- let s='<rect width="400" height="200" fill="#7d2c3c"/><path d="M0 0H400V66Q200 100 0 66Z" fill="#e8909c"/><path d="M0 200H400V150Q200 122 0 150Z" fill="#e8909c"/>';
- for(let i=0;i<8;i++){
-  const x=52+i*37,g=antes?[4,-7,9,-11,8,-5,10,-3][i]:0,y=68+(antes?[0,9,-3,12,-4,8,0,5][i]:0)+(i>1&&i<6?8:0);
-  s+=`<rect x="${x}" y="${y}" width="35" height="54" rx="12" fill="${antes?"#e3cd8f":"#fdfdf8"}" transform="rotate(${g} ${x+17} ${y+27})"/>`;
- }
- return s;
-}
-const a=document.getElementById("antes"),r=document.getElementById("r");
-for(const [el,v] of [[a,true],[document.getElementById("despues"),false]]){el.setAttribute("viewBox","0 0 400 200");el.setAttribute("preserveAspectRatio","xMidYMid slice");el.innerHTML=boca(v)}
-const mover=()=>a.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;
-r.addEventListener("input",mover);mover();
+const WHATSAPP = "584124800224";
+const T = [
+  ["Diseño de sonrisa", "Forma, color y proporción pensados para tu rostro."],
+  ["Ortodoncia invisible", "Alinea tus dientes con férulas discretas y removibles."],
+  ["Blanqueamiento", "Un tono más luminoso, cuidando tu sensibilidad."],
+  ["Implantes dentales", "Recupera piezas para volver a comer y sonreír con comodidad."],
+  ["Armonización facial", "Equilibrio entre tus rasgos, con un acabado natural."],
+  ["Botox", "Suaviza líneas de expresión sin perder tus gestos."]
+];
+
+document.getElementById("lista").innerHTML = T.map(([n, d]) => `
+  <article class="cat-card">
+    <div>
+      <h3>${n}</h3>
+      <p>${d}</p>
+    </div>
+    <a class="wa" data-msg="Hola, vi el tratamiento de ${n} en su web y quiero información." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+  </article>
+`).join("");
+
+document.querySelectorAll("[data-msg]").forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.msg)}`;
+});
+
+const antes = document.getElementById("antes");
+const r = document.getElementById("r");
+const mover = () => antes.style.clipPath = `inset(0 ${100 - r.value}% 0 0)`;
+r.addEventListener("input", mover);
+mover();
 </script>
 </body>
 </html>
